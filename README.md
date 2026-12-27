@@ -1,12 +1,12 @@
 # LiftLink
 
-Evaluate a fictional station graph with directed links. Breadth-first search skips stairs and closed assets. Simulate a local staff closure with 15-minute expiry. No live station data or certified routing.
+Evaluate a fictional station graph with directed links. Breadth-first search skips stairs and closed assets. Simulate a local staff closure with 15-minute expiry. A separate server function checks MBTA elevator notices. These alerts never change the fictional route. No certified routing.
 
 [Open the demo](https://liftlink-vicky2k7.vercel.app)
 
 ## Run locally
 
-From the repository root, run `python -m http.server 8000` and open the printed address. Use Python 3 and Node 24 for the relevant commands. Vercel dev requires Vercel authentication. No secrets belong in source control.
+From the repository root, run `npx vercel dev` and open the printed address. Use Python 3 and Node 24 for the relevant commands. Vercel dev requires Vercel authentication. No secrets belong in source control.
 
 ## Data and limits
 

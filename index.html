@@ -33,6 +33,23 @@ button('Apply local closure',()=>{a.value=a.value.split(',')[0]+','+lift.value;r
 setInterval(()=>{if(until&&Date.now()>=until){until=0;status.textContent='Expired. Confirm lift status with staff.';a.value='';render()}},1000)
 external('GTFS station pathways specification','https://gtfs.org/documentation/schedule/reference/#pathwaystxt')
 
+heading('Boston • MBTA elevator notices')
+note('Check the operator’s current and upcoming closure notices separately from the fictional route above. No notice does not guarantee access.')
+let station=field('Station name (optional)'),messages=add(make('div',''))
+button('Get MBTA notices',async()=>{
+ messages.textContent='Checking MBTA…'
+ try{
+ let {notices,at}=await api('/api/alerts')
+ const matches=notices.filter(m=>m.header?.toLowerCase().includes(station.value.toLowerCase().trim()))
+ messages.textContent=matches.length+' matching notices • retrieved '+new Date(at).toLocaleString()
+ for(const m of matches){
+ const entry=make('p',m.header),link=make('a','Operator details')
+ link.href=m.link;link.target='_blank';link.rel='noopener';entry.append(link);messages.append(entry)
+ }
+ }catch{messages.textContent='Operator feed unavailable. Check the MBTA website before travelling.'}
+})
+station.oninput=()=>messages.replaceChildren()
+external('MBTA service alerts','https://www.mbta.com/alerts')
 heading('Saved reviews')
 note('Save on this browser only. Anyone using this browser profile can open saved inputs. Avoid sensitive data on shared devices.')
 let db
